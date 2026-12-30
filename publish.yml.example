@@ -1,0 +1,33 @@
+name: Publicar versão revisada
+on:
+  workflow_dispatch:
+    inputs:
+      app:
+        description: Identificador no catálogo
+        required: true
+        default: kelowa
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'rgnldo/kelowa-appimages' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Conferir rascunho e publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          APP: ${{ inputs.app }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GH_REPO/contents/catalog.json?ref=$GITHUB_SHA" --jq .content | base64 -d > catalog.json
+          tag=$(jq -er --arg a "$APP" '.[$a].tag | select(test("^[a-z0-9][a-z0-9.-]+$"))' catalog.json)
+          gh release view "$tag" --json isDraft,assets > draft.json
+          jq -e --arg a "$APP" --slurpfile data catalog.json '
+            $data[0][$a] as $entry |
+            .isDraft and ($entry.official == false) and
+            ($entry.sha256 | has($entry.appimage) and has($entry.source) and has("SHA256SUMS")) and
+            ((.assets | map({key:.name,value:.digest}) | from_entries) ==
+             ($entry.sha256 | with_entries(.value = "sha256:" + .value)))
+          ' draft.json
+          gh release edit "$tag" --draft=false

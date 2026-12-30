@@ -1,0 +1,15 @@
+{
+  "kelowa": {
+    "official": false,
+    "tag": "kelowa-0.7.0-1",
+    "license": "GPL-3.0-or-later",
+    "appimage": "Kelowa-0.7.0-1-x86_64.AppImage",
+    "source": "Kelowa-0.7.0-1-source.tar.gz",
+    "commit": "63f041925c99876db265768294b9815ff4d58453",
+    "sha256": {
+      "Kelowa-0.7.0-1-x86_64.AppImage": "9c603cd3ce2652e44c0c6268f4f2baed860deca7143c03343d9d9c99d85b731d",
+      "Kelowa-0.7.0-1-source.tar.gz": "70ea07eba134b3ab9de617bd9218a0e42979fd7dd81d30e83d7876859aef9187",
+      "SHA256SUMS": "0956e6149dba0ee210088cda870f4d753732bdfa6715ddcb11fd43ba04ec99b4"
+    }
+  }
+}
